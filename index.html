@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Waste2Income</title>
+
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- Splash Screen -->
+<div id="splash">
+    <div class="logo">🌱</div>
+    <h1>Waste2Income</h1>
+    <p>Convert Farm Waste into Money</p>
+</div>
+
+<!-- Login -->
+<section id="login" class="hidden">
+    <div class="card">
+        <h2>Farmer Login</h2>
+
+        <input type="text" id="username" placeholder="Farmer Name">
+
+        <input type="tel" id="phone" placeholder="Phone Number">
+
+        <button onclick="login()">Continue</button>
+    </div>
+</section>
+
+<!-- Dashboard -->
+<section id="dashboard" class="hidden">
+
+    <div class="header">
+        <h2 id="welcome"></h2>
+        <p>Sell your farm waste instantly</p>
+    </div>
+
+    <div class="card">
+
+        <label>Waste Quantity (kg)</label>
+        <input type="number" id="quantity" placeholder="Enter quantity">
+
+        <button onclick="getLocation()">📍 Get Current Location</button>
+
+        <p id="locationText"></p>
+
+        <h3>Select Waste Type</h3>
+
+        <div class="grid">
+
+            <button onclick="calculate('crop')">
+                🌾 Crop Waste
+            </button>
+
+            <button onclick="calculate('animal')">
+                🐄 Animal Waste
+            </button>
+
+            <button onclick="calculate('leaves')">
+                🍂 Dry Leaves
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Result -->
+<section id="result" class="hidden">
+
+    <div class="card">
+
+        <h2>Estimated Income</h2>
+
+        <div id="resultBox"></div>
+
+        <button onclick="showBuyers()">
+            📍 Find Buyers
+        </button>
+
+        <button onclick="goHome()">
+            ⬅ Back
+        </button>
+
+    </div>
+
+</section>
+
+<!-- Buyers -->
+<section id="buyers" class="hidden">
+
+    <h2 class="center">Nearby Buyers</h2>
+
+    <div id="buyerContainer"></div>
+
+    <button class="backBtn" onclick="goHome()">
+        ⬅ Dashboard
+    </button>
+
+</section>
+
+<script src="app.js"></script>
+
+<script>
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('service-worker.js');
+}
+</script>
+
+</body>
+</html>
